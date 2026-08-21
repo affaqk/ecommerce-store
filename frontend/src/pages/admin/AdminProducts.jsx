@@ -39,7 +39,7 @@ const AdminProducts = () => {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-bold text-gray-900">Products</h2>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100">Products</h2>
         <Link
           to="/admin/products/new"
           className="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-4 py-2.5 rounded-lg transition-colors"
@@ -50,16 +50,16 @@ const AdminProducts = () => {
       </div>
 
       {error && (
-        <div className="text-sm text-red-600 bg-red-50 border border-red-100 rounded-lg px-4 py-3">
+        <div className="text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 border border-red-100 dark:border-red-500/20 rounded-lg px-4 py-3">
           {error}
         </div>
       )}
 
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+      <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm overflow-hidden transition-colors">
         {loading ? (
-          <p className="text-sm text-gray-500 p-6">Loading products...</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400 p-6">Loading products...</p>
         ) : products.length === 0 ? (
-          <div className="flex flex-col items-center justify-center gap-2 py-16 text-gray-400">
+          <div className="flex flex-col items-center justify-center gap-2 py-16 text-gray-400 dark:text-gray-600">
             <FiBox size={32} />
             <p className="text-sm">No products yet.</p>
           </div>
@@ -67,7 +67,7 @@ const AdminProducts = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-gray-100 text-left text-gray-500">
+                <tr className="border-b border-gray-100 dark:border-gray-800 text-left text-gray-500 dark:text-gray-400">
                   <th className="px-5 py-3 font-medium">Product</th>
                   <th className="px-5 py-3 font-medium">Category</th>
                   <th className="px-5 py-3 font-medium">Price</th>
@@ -77,10 +77,10 @@ const AdminProducts = () => {
               </thead>
               <tbody>
                 {products.map((product) => (
-                  <tr key={product._id} className="border-b border-gray-50 last:border-0 hover:bg-gray-50/60">
+                  <tr key={product._id} className="border-b border-gray-50 dark:border-gray-800/60 last:border-0 hover:bg-gray-50/60 dark:hover:bg-gray-800/40">
                     <td className="px-5 py-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-lg bg-gray-100 overflow-hidden shrink-0">
+                        <div className="w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 overflow-hidden shrink-0">
                           {product.images?.[0]?.url ? (
                             <img
                               src={product.images[0].url}
@@ -88,22 +88,22 @@ const AdminProducts = () => {
                               className="w-full h-full object-cover"
                             />
                           ) : (
-                            <div className="w-full h-full flex items-center justify-center text-gray-300">
+                            <div className="w-full h-full flex items-center justify-center text-gray-300 dark:text-gray-600">
                               <FiBox size={16} />
                             </div>
                           )}
                         </div>
-                        <span className="font-medium text-gray-900 truncate max-w-[220px]">{product.title}</span>
+                        <span className="font-medium text-gray-900 dark:text-gray-100 truncate max-w-[220px]">{product.title}</span>
                       </div>
                     </td>
-                    <td className="px-5 py-3 text-gray-600">{product.category}</td>
-                    <td className="px-5 py-3 text-gray-600">${product.price}</td>
-                    <td className="px-5 py-3 text-gray-600">{product.stocks}</td>
+                    <td className="px-5 py-3 text-gray-600 dark:text-gray-400">{product.category}</td>
+                    <td className="px-5 py-3 text-gray-600 dark:text-gray-400">${product.price}</td>
+                    <td className="px-5 py-3 text-gray-600 dark:text-gray-400">{product.stocks}</td>
                     <td className="px-5 py-3">
                       <div className="flex items-center justify-end gap-2">
                         <Link
                           to={`/admin/products/${product._id}/edit`}
-                          className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-500 hover:text-brand-600 hover:bg-brand-50 transition-colors"
+                          className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-500/10 transition-colors"
                           aria-label="Edit product"
                         >
                           <FiEdit2 size={16} />
@@ -111,7 +111,7 @@ const AdminProducts = () => {
                         <button
                           onClick={() => handleDelete(product._id)}
                           disabled={deletingId === product._id}
-                          className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-500 hover:text-red-600 hover:bg-red-50 transition-colors disabled:opacity-50"
+                          className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors disabled:opacity-50"
                           aria-label="Delete product"
                         >
                           <FiTrash2 size={16} />

@@ -73,23 +73,23 @@ const Signup = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md">
-        <Link to="/" className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-brand-600 mb-6">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex items-center justify-center px-4 py-12 transition-colors">
+      <div className="w-full max-w-md animate-fade-in">
+        <Link to="/" className="inline-flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 mb-6">
           <FiArrowLeft size={16} /> Back to home
         </Link>
 
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+        <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-sm dark:shadow-black/30 border border-gray-100 dark:border-gray-800 p-8">
           <div className="text-center mb-8">
-            <span className="text-2xl font-extrabold tracking-tight text-brand-600">
-              Shop<span className="text-gray-900">Ease</span>
+            <span className="text-2xl font-extrabold tracking-tight text-brand-600 dark:text-brand-400">
+              Shop<span className="text-gray-900 dark:text-gray-100">Ease</span>
             </span>
-            <h1 className="text-xl font-bold text-gray-900 mt-4">Create your account</h1>
-            <p className="text-gray-500 text-sm mt-1">Join us and start shopping today</p>
+            <h1 className="text-xl font-bold text-gray-900 dark:text-white mt-4">Create your account</h1>
+            <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">Join us and start shopping today</p>
           </div>
 
           {error && (
-            <div className="mb-4 text-sm text-red-600 bg-red-50 border border-red-100 rounded-lg px-4 py-2">
+            <div className="mb-4 text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 border border-red-100 dark:border-red-500/20 rounded-lg px-4 py-2">
               {error}
             </div>
           )}
@@ -97,7 +97,7 @@ const Signup = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="flex justify-center">
               <label htmlFor="profile" className="relative cursor-pointer group">
-                <div className="w-20 h-20 rounded-full bg-gray-100 border-2 border-dashed border-gray-300 flex items-center justify-center overflow-hidden group-hover:border-brand-500 transition-colors">
+                <div className="w-20 h-20 rounded-full bg-gray-100 dark:bg-gray-800 border-2 border-dashed border-gray-300 dark:border-gray-700 flex items-center justify-center overflow-hidden group-hover:border-brand-500 transition-colors">
                   {preview ? (
                     <img src={preview} alt="Profile preview" className="w-full h-full object-cover" />
                   ) : (
@@ -118,8 +118,8 @@ const Signup = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Full name</label>
-              <div className="flex items-center border border-gray-200 rounded-lg px-3 focus-within:ring-2 focus-within:ring-brand-500 focus-within:border-brand-500">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Full name</label>
+              <div className="flex items-center border border-gray-200 dark:border-gray-700 rounded-lg px-3 focus-within:ring-2 focus-within:ring-brand-500 focus-within:border-brand-500 bg-white dark:bg-gray-900">
                 <FiUser className="text-gray-400 shrink-0" size={18} />
                 <input
                   type="text"
@@ -128,14 +128,14 @@ const Signup = () => {
                   value={form.name}
                   onChange={handleChange}
                   placeholder="John Doe"
-                  className="w-full px-3 py-2.5 outline-none text-sm"
+                  className="w-full px-3 py-2.5 outline-none text-sm bg-transparent text-gray-900 dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Email address</label>
-              <div className="flex items-center border border-gray-200 rounded-lg px-3 focus-within:ring-2 focus-within:ring-brand-500 focus-within:border-brand-500">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email address</label>
+              <div className="flex items-center border border-gray-200 dark:border-gray-700 rounded-lg px-3 focus-within:ring-2 focus-within:ring-brand-500 focus-within:border-brand-500 bg-white dark:bg-gray-900">
                 <FiMail className="text-gray-400 shrink-0" size={18} />
                 <input
                   type="email"
@@ -144,14 +144,14 @@ const Signup = () => {
                   value={form.email}
                   onChange={handleChange}
                   placeholder="you@example.com"
-                  className="w-full px-3 py-2.5 outline-none text-sm"
+                  className="w-full px-3 py-2.5 outline-none text-sm bg-transparent text-gray-900 dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
-              <div className="flex items-center border border-gray-200 rounded-lg px-3 focus-within:ring-2 focus-within:ring-brand-500 focus-within:border-brand-500">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Password</label>
+              <div className="flex items-center border border-gray-200 dark:border-gray-700 rounded-lg px-3 focus-within:ring-2 focus-within:ring-brand-500 focus-within:border-brand-500 bg-white dark:bg-gray-900">
                 <FiLock className="text-gray-400 shrink-0" size={18} />
                 <input
                   type={showPassword ? "text" : "password"}
@@ -161,7 +161,7 @@ const Signup = () => {
                   value={form.password}
                   onChange={handleChange}
                   placeholder="••••••••"
-                  className="w-full px-3 py-2.5 outline-none text-sm"
+                  className="w-full px-3 py-2.5 outline-none text-sm bg-transparent text-gray-900 dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500"
                 />
                 <button type="button" onClick={() => setShowPassword((v) => !v)} className="text-gray-400 shrink-0">
                   {showPassword ? <FiEyeOff size={18} /> : <FiEye size={18} />}
@@ -170,8 +170,8 @@ const Signup = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Confirm password</label>
-              <div className="flex items-center border border-gray-200 rounded-lg px-3 focus-within:ring-2 focus-within:ring-brand-500 focus-within:border-brand-500">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Confirm password</label>
+              <div className="flex items-center border border-gray-200 dark:border-gray-700 rounded-lg px-3 focus-within:ring-2 focus-within:ring-brand-500 focus-within:border-brand-500 bg-white dark:bg-gray-900">
                 <FiLock className="text-gray-400 shrink-0" size={18} />
                 <input
                   type={showPassword ? "text" : "password"}
@@ -181,7 +181,7 @@ const Signup = () => {
                   value={form.confirmPassword}
                   onChange={handleChange}
                   placeholder="••••••••"
-                  className="w-full px-3 py-2.5 outline-none text-sm"
+                  className="w-full px-3 py-2.5 outline-none text-sm bg-transparent text-gray-900 dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500"
                 />
               </div>
             </div>
@@ -195,9 +195,9 @@ const Signup = () => {
             </button>
           </form>
 
-          <div className="mt-6 text-center text-sm text-gray-600">
+          <div className="mt-6 text-center text-sm text-gray-600 dark:text-gray-400">
             Already have an account?{" "}
-            <Link to="/login" className="text-brand-600 font-semibold hover:underline">
+            <Link to="/login" className="text-brand-600 dark:text-brand-400 font-semibold hover:underline">
               Log in
             </Link>
           </div>

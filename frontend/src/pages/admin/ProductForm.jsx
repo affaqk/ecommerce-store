@@ -19,6 +19,10 @@ const emptyForm = {
   stocks: 1,
 };
 
+const inputClass =
+  "w-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500";
+const labelClass = "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1";
+
 const ProductForm = () => {
   const { id } = useParams();
   const isEdit = Boolean(id);
@@ -105,20 +109,20 @@ const ProductForm = () => {
   };
 
   if (loading) {
-    return <p className="text-sm text-gray-500">Loading product...</p>;
+    return <p className="text-sm text-gray-500 dark:text-gray-400">Loading product...</p>;
   }
 
   return (
     <div className="max-w-2xl space-y-6">
-      <Link to="/admin/products" className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-brand-600">
+      <Link to="/admin/products" className="inline-flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400 hover:text-brand-600 dark:hover:text-brand-400">
         <FiArrowLeft size={16} /> Back to products
       </Link>
 
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
-        <h2 className="text-lg font-bold text-gray-900 mb-6">{isEdit ? "Edit Product" : "Add Product"}</h2>
+      <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm p-6 transition-colors">
+        <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-6">{isEdit ? "Edit Product" : "Add Product"}</h2>
 
         {error && (
-          <div className="mb-4 text-sm text-red-600 bg-red-50 border border-red-100 rounded-lg px-4 py-2">
+          <div className="mb-4 text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 border border-red-100 dark:border-red-500/20 rounded-lg px-4 py-2">
             {error}
           </div>
         )}
@@ -126,7 +130,7 @@ const ProductForm = () => {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="flex justify-center">
             <label htmlFor="image" className="relative cursor-pointer group">
-              <div className="w-24 h-24 rounded-xl bg-gray-100 border-2 border-dashed border-gray-300 flex items-center justify-center overflow-hidden group-hover:border-brand-500 transition-colors">
+              <div className="w-24 h-24 rounded-xl bg-gray-100 dark:bg-gray-800 border-2 border-dashed border-gray-300 dark:border-gray-700 flex items-center justify-center overflow-hidden group-hover:border-brand-500 transition-colors">
                 {preview ? (
                   <img src={preview} alt="Product preview" className="w-full h-full object-cover" />
                 ) : (
@@ -141,7 +145,7 @@ const ProductForm = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Title</label>
+            <label className={labelClass}>Title</label>
             <input
               type="text"
               name="title"
@@ -149,12 +153,12 @@ const ProductForm = () => {
               value={form.title}
               onChange={handleChange}
               placeholder="Product title"
-              className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
+            <label className={labelClass}>Description</label>
             <textarea
               name="description"
               required
@@ -162,13 +166,13 @@ const ProductForm = () => {
               value={form.description}
               onChange={handleChange}
               placeholder="Product description"
-              className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
+              className={inputClass}
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Price</label>
+              <label className={labelClass}>Price</label>
               <input
                 type="number"
                 name="price"
@@ -178,11 +182,11 @@ const ProductForm = () => {
                 value={form.price}
                 onChange={handleChange}
                 placeholder="0.00"
-                className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
+                className={inputClass}
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Stock</label>
+              <label className={labelClass}>Stock</label>
               <input
                 type="number"
                 name="stocks"
@@ -191,13 +195,13 @@ const ProductForm = () => {
                 value={form.stocks}
                 onChange={handleChange}
                 placeholder="0"
-                className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
+                className={inputClass}
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Category</label>
+            <label className={labelClass}>Category</label>
             <input
               type="text"
               name="category"
@@ -205,7 +209,7 @@ const ProductForm = () => {
               value={form.category}
               onChange={handleChange}
               placeholder="e.g. Electronics"
-              className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
+              className={inputClass}
             />
           </div>
 

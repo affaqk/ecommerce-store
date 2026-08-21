@@ -34,26 +34,26 @@ const Cart = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white flex flex-col">
+    <div className="min-h-screen bg-white dark:bg-gray-950 flex flex-col transition-colors">
       <Navbar />
 
       <main className="flex-1 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
-        <Link to="/shop" className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-brand-600 mb-6">
+        <Link to="/shop" className="inline-flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 mb-6">
           <FiArrowLeft size={16} /> Continue shopping
         </Link>
 
-        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-8">Your Cart</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-8">Your Cart</h1>
 
         {error && (
-          <div className="mb-4 text-sm text-red-600 bg-red-50 border border-red-100 rounded-lg px-4 py-2">
+          <div className="mb-4 text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 border border-red-100 dark:border-red-500/20 rounded-lg px-4 py-2">
             {error}
           </div>
         )}
 
         {loading ? (
-          <p className="text-sm text-gray-500">Loading cart...</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">Loading cart...</p>
         ) : items.length === 0 ? (
-          <div className="flex flex-col items-center justify-center gap-3 py-20 text-gray-400">
+          <div className="flex flex-col items-center justify-center gap-3 py-20 text-gray-400 dark:text-gray-600">
             <FiShoppingBag size={32} />
             <p className="text-sm">Your cart is empty.</p>
             <Link
@@ -69,9 +69,9 @@ const Cart = () => {
               {items.map((item) => (
                 <div
                   key={item._id}
-                  className="flex items-center gap-4 bg-white border border-gray-100 rounded-2xl shadow-sm p-4"
+                  className="flex items-center gap-4 bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl shadow-sm p-4 transition-colors"
                 >
-                  <Link to={`/product/${item.product._id}`} className="w-20 h-20 rounded-xl overflow-hidden bg-gray-50 shrink-0">
+                  <Link to={`/product/${item.product._id}`} className="w-20 h-20 rounded-xl overflow-hidden bg-gray-50 dark:bg-gray-800 shrink-0">
                     <img
                       src={item.product.images?.[0]?.url}
                       alt={item.product.title}
@@ -82,41 +82,41 @@ const Cart = () => {
                   <div className="flex-1 min-w-0">
                     <Link
                       to={`/product/${item.product._id}`}
-                      className="font-semibold text-gray-900 text-sm truncate hover:text-brand-600 block"
+                      className="font-semibold text-gray-900 dark:text-gray-100 text-sm truncate hover:text-brand-600 dark:hover:text-brand-400 block"
                     >
                       {item.product.title}
                     </Link>
-                    <p className="text-sm text-gray-500 mt-1">${item.product.price}</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">${item.product.price}</p>
                   </div>
 
-                  <div className="flex items-center border border-gray-200 rounded-full shrink-0">
+                  <div className="flex items-center border border-gray-200 dark:border-gray-700 rounded-full shrink-0">
                     <button
                       onClick={() => handleQtyChange(item.product._id, item.quantity - 1)}
                       disabled={busyId === item.product._id}
-                      className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-brand-600 disabled:opacity-40"
+                      className="w-8 h-8 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 disabled:opacity-40"
                       aria-label="Decrease quantity"
                     >
                       <FiMinus size={14} />
                     </button>
-                    <span className="w-8 text-center text-sm font-medium">{item.quantity}</span>
+                    <span className="w-8 text-center text-sm font-medium text-gray-900 dark:text-gray-100">{item.quantity}</span>
                     <button
                       onClick={() => handleQtyChange(item.product._id, item.quantity + 1)}
                       disabled={busyId === item.product._id || item.quantity >= item.product.stocks}
-                      className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-brand-600 disabled:opacity-40"
+                      className="w-8 h-8 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 disabled:opacity-40"
                       aria-label="Increase quantity"
                     >
                       <FiPlus size={14} />
                     </button>
                   </div>
 
-                  <p className="w-16 text-right font-semibold text-gray-900 shrink-0">
+                  <p className="w-16 text-right font-semibold text-gray-900 dark:text-gray-100 shrink-0">
                     ${(item.product.price * item.quantity).toFixed(2)}
                   </p>
 
                   <button
                     onClick={() => handleRemove(item.product._id)}
                     disabled={busyId === item.product._id}
-                    className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors disabled:opacity-40 shrink-0"
+                    className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors disabled:opacity-40 shrink-0"
                     aria-label="Remove item"
                   >
                     <FiTrash2 size={16} />
@@ -125,13 +125,13 @@ const Cart = () => {
               ))}
             </div>
 
-            <div className="bg-gray-50 rounded-2xl border border-gray-100 p-6 h-fit">
-              <h2 className="font-semibold text-gray-900 mb-4">Order Summary</h2>
-              <div className="flex items-center justify-between text-sm text-gray-600 mb-2">
+            <div className="bg-gray-50 dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-6 h-fit transition-colors">
+              <h2 className="font-semibold text-gray-900 dark:text-gray-100 mb-4">Order Summary</h2>
+              <div className="flex items-center justify-between text-sm text-gray-600 dark:text-gray-400 mb-2">
                 <span>Subtotal</span>
                 <span>${subtotal.toFixed(2)}</span>
               </div>
-              <p className="text-xs text-gray-400 mb-4">Shipping and taxes calculated at checkout.</p>
+              <p className="text-xs text-gray-400 dark:text-gray-500 mb-4">Shipping and taxes calculated at checkout.</p>
               <button
                 onClick={() => navigate("/checkout")}
                 className="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 rounded-full transition-colors"

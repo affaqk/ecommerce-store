@@ -1,23 +1,39 @@
+import { Link } from "react-router-dom";
 import { FiFacebook, FiInstagram, FiTwitter, FiMail } from "react-icons/fi";
 
 const footerLinks = [
   {
     title: "Shop",
-    links: ["New Arrivals", "Best Sellers", "Deals", "Gift Cards"],
+    links: [
+      { label: "Shop All", to: "/shop" },
+      { label: "Categories", to: "/categories" },
+      { label: "Deals", to: "/deals" },
+      { label: "My Orders", to: "/orders" },
+    ],
   },
   {
     title: "Support",
-    links: ["Help Center", "Track Order", "Returns", "Shipping Info"],
+    links: [
+      { label: "Help Center", to: "/" },
+      { label: "Track Order", to: "/orders" },
+      { label: "Returns", to: "/" },
+      { label: "Shipping Info", to: "/" },
+    ],
   },
   {
     title: "Company",
-    links: ["About Us", "Careers", "Blog", "Contact"],
+    links: [
+      { label: "About Us", to: "/" },
+      { label: "Careers", to: "/" },
+      { label: "Blog", to: "/" },
+      { label: "Contact", to: "/" },
+    ],
   },
 ];
 
 const Footer = () => {
   return (
-    <footer className="bg-gray-900 text-gray-300">
+    <footer className="bg-gray-900 dark:bg-black text-gray-300 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-2 md:grid-cols-5 gap-8">
         <div className="col-span-2">
           <span className="text-2xl font-extrabold text-white">
@@ -44,10 +60,10 @@ const Footer = () => {
             <h4 className="text-white font-semibold mb-3">{col.title}</h4>
             <ul className="space-y-2 text-sm">
               {col.links.map((link) => (
-                <li key={link}>
-                  <a href="#" className="hover:text-brand-400 transition-colors">
-                    {link}
-                  </a>
+                <li key={link.label}>
+                  <Link to={link.to} className="hover:text-brand-400 transition-colors">
+                    {link.label}
+                  </Link>
                 </li>
               ))}
             </ul>

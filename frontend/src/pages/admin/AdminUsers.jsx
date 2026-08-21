@@ -39,19 +39,19 @@ const AdminUsers = () => {
 
   return (
     <div className="space-y-6">
-      <h2 className="text-lg font-bold text-gray-900">Users</h2>
+      <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100">Users</h2>
 
       {error && (
-        <div className="text-sm text-red-600 bg-red-50 border border-red-100 rounded-lg px-4 py-3">
+        <div className="text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 border border-red-100 dark:border-red-500/20 rounded-lg px-4 py-3">
           {error}
         </div>
       )}
 
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+      <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm overflow-hidden transition-colors">
         {loading ? (
-          <p className="text-sm text-gray-500 p-6">Loading users...</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400 p-6">Loading users...</p>
         ) : users.length === 0 ? (
-          <div className="flex flex-col items-center justify-center gap-2 py-16 text-gray-400">
+          <div className="flex flex-col items-center justify-center gap-2 py-16 text-gray-400 dark:text-gray-600">
             <FiUser size={32} />
             <p className="text-sm">No users yet.</p>
           </div>
@@ -59,7 +59,7 @@ const AdminUsers = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-gray-100 text-left text-gray-500">
+                <tr className="border-b border-gray-100 dark:border-gray-800 text-left text-gray-500 dark:text-gray-400">
                   <th className="px-5 py-3 font-medium">Name</th>
                   <th className="px-5 py-3 font-medium">Email</th>
                   <th className="px-5 py-3 font-medium">Role</th>
@@ -68,26 +68,28 @@ const AdminUsers = () => {
               </thead>
               <tbody>
                 {users.map((u) => (
-                  <tr key={u._id} className="border-b border-gray-50 last:border-0 hover:bg-gray-50/60">
+                  <tr key={u._id} className="border-b border-gray-50 dark:border-gray-800/60 last:border-0 hover:bg-gray-50/60 dark:hover:bg-gray-800/40">
                     <td className="px-5 py-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-full bg-gray-100 overflow-hidden shrink-0">
+                        <div className="w-9 h-9 rounded-full bg-gray-100 dark:bg-gray-800 overflow-hidden shrink-0">
                           {u.profile?.url ? (
                             <img src={u.profile.url} alt={u.name} className="w-full h-full object-cover" />
                           ) : (
-                            <div className="w-full h-full flex items-center justify-center text-gray-300">
+                            <div className="w-full h-full flex items-center justify-center text-gray-300 dark:text-gray-600">
                               <FiUser size={16} />
                             </div>
                           )}
                         </div>
-                        <span className="font-medium text-gray-900">{u.name}</span>
+                        <span className="font-medium text-gray-900 dark:text-gray-100">{u.name}</span>
                       </div>
                     </td>
-                    <td className="px-5 py-3 text-gray-600">{u.email}</td>
+                    <td className="px-5 py-3 text-gray-600 dark:text-gray-400">{u.email}</td>
                     <td className="px-5 py-3">
                       <span
                         className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium ${
-                          u.role === "admin" ? "bg-brand-50 text-brand-600" : "bg-gray-100 text-gray-600"
+                          u.role === "admin"
+                            ? "bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400"
+                            : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"
                         }`}
                       >
                         {u.role === "admin" && <FiShield size={12} />}
@@ -100,7 +102,7 @@ const AdminUsers = () => {
                           onClick={() => handleDelete(u._id)}
                           disabled={deletingId === u._id || u._id === currentUser?._id}
                           title={u._id === currentUser?._id ? "You cannot delete your own account" : "Delete user"}
-                          className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-500 hover:text-red-600 hover:bg-red-50 transition-colors disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-gray-500"
+                          className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-gray-500 dark:disabled:hover:text-gray-400"
                           aria-label="Delete user"
                         >
                           <FiTrash2 size={16} />
